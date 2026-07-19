@@ -1,0 +1,32 @@
+# Income Tax Calculator
+
+annual_income = float(input("Enter annual income: "))
+age = int(input("Enter age: "))
+investment = float(input("Enter investment amount: "))
+
+# Senior citizen exemption
+if age >= 60:
+    exemption = 100000
+    print("Senior Citizen Exemption Applied: ₹100000")
+else:
+    exemption = 0
+
+taxable_income = annual_income - investment - exemption
+
+if taxable_income < 0:
+    taxable_income = 0
+
+if taxable_income < 500000:
+    tax = 0
+
+elif taxable_income <= 1000000:
+    tax = taxable_income * 0.10
+
+elif taxable_income <= 2000000:
+    tax = taxable_income * 0.20
+
+else:
+    tax = taxable_income * 0.30
+
+print("Taxable Income: ₹", taxable_income)
+print("Tax Amount: ₹", tax)
